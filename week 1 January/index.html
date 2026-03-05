@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="EduBot - FAQ assistant for Symbiosis Institute of Technology, Nagpur. Get answers about admissions, courses, fees, and more.">
+    <title>EduBot — SIT Nagpur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Left Panel -->
+        <nav class="panel" id="panel">
+            <div class="panel-top">
+                <div class="brand">
+                    <div class="brand-mark">E</div>
+                    <div>
+                        <div class="brand-name">EduBot</div>
+                        <div class="brand-tag">Symbiosis Institute of Technology, Nagpur</div>
+                    </div>
+                </div>
+                <button class="panel-close" id="panelClose" aria-label="Close panel">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="4" y1="4" x2="14" y2="14" />
+                        <line x1="14" y1="4" x2="4" y2="14" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="panel-body">
+                <div class="panel-section">
+                    <div class="panel-label">Popular Questions</div>
+                    <div class="faq-list" id="faqList">
+                        <button class="faq-item" data-q="What are the institute timings?">
+                            <span class="faq-icon">⏱</span>
+                            <span>Institute timings</span>
+                        </button>
+                        <button class="faq-item" data-q="Tell me about the admission process">
+                            <span class="faq-icon">📮</span>
+                            <span>Admission process</span>
+                        </button>
+                        <button class="faq-item" data-q="What is the fee structure?">
+                            <span class="faq-icon">₹</span>
+                            <span>Fee structure</span>
+                        </button>
+                        <button class="faq-item" data-q="What courses are offered?">
+                            <span class="faq-icon">📘</span>
+                            <span>Courses offered</span>
+                        </button>
+                        <button class="faq-item" data-q="How can I contact the institute?">
+                            <span class="faq-icon">☎</span>
+                            <span>Contact info</span>
+                        </button>
+                        <button class="faq-item" data-q="What are the library timings?">
+                            <span class="faq-icon">📚</span>
+                            <span>Library hours</span>
+                        </button>
+                        <button class="faq-item" data-q="Is hostel available?">
+                            <span class="faq-icon">🏘</span>
+                            <span>Hostel & mess</span>
+                        </button>
+                        <button class="faq-item" data-q="When are the exams?">
+                            <span class="faq-icon">✍</span>
+                            <span>Exam schedule</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <div class="panel-label">More Topics</div>
+                    <div class="faq-list">
+                        <button class="faq-item" data-q="Tell me about placements">
+                            <span class="faq-icon">💼</span>
+                            <span>Placements</span>
+                        </button>
+                        <button class="faq-item" data-q="What scholarships are available?">
+                            <span class="faq-icon">🏅</span>
+                            <span>Scholarships</span>
+                        </button>
+                        <button class="faq-item" data-q="What facilities does the campus have?">
+                            <span class="faq-icon">🔬</span>
+                            <span>Campus facilities</span>
+                        </button>
+                        <button class="faq-item" data-q="What are the attendance requirements?">
+                            <span class="faq-icon">📊</span>
+                            <span>Attendance policy</span>
+                        </button>
+                        <button class="faq-item" data-q="Tell me about sports facilities">
+                            <span class="faq-icon">🏃</span>
+                            <span>Sports</span>
+                        </button>
+                        <button class="faq-item" data-q="How does the transport facility work?">
+                            <span class="faq-icon">🚐</span>
+                            <span>Transport / bus</span>
+                        </button>
+                        <button class="faq-item" data-q="What documents are needed for admission?">
+                            <span class="faq-icon">📑</span>
+                            <span>Required documents</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-bottom">
+                <div class="engine-badge">
+                    <span class="dot-live"></span>
+                    Pattern-matching engine
+                </div>
+            </div>
+        </nav>
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Chat Area -->
+        <main class="chat">
+            <header class="topbar">
+                <button class="hamburger" id="hamburger" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="topbar-title">
+                    <span class="topbar-name">EduBot</span>
+                    <span class="topbar-status">Online · rule-based FAQ assistant</span>
+                </div>
+                <button class="btn-icon" id="clearBtn" title="New conversation">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <path d="M3 3h12M5 3v12a2 2 0 002 2h4a2 2 0 002-2V3M7 3V2a1 1 0 011-1h2a1 1 0 011 1v1" />
+                    </svg>
+                </button>
+            </header>
+
+            <div class="convo" id="convo">
+                <!-- Empty / Welcome state -->
+                <div class="welcome" id="welcome">
+                    <div class="welcome-badge">FAQ Assistant</div>
+                    <h1 class="welcome-h">Hi there 👋</h1>
+                    <p class="welcome-p">I can answer questions about <strong>Symbiosis Institute of Technology,
+                            Nagpur</strong> — admissions,
+                        courses, fees, timings, placements, and more. Just type below or pick a topic.</p>
+                    <div class="starters">
+                        <button class="starter" data-q="What are the institute timings?">Institute timings</button>
+                        <button class="starter" data-q="How does admission work?">How admissions work</button>
+                        <button class="starter" data-q="What courses are available?">Courses available</button>
+                        <button class="starter" data-q="Tell me about placements">Placement stats</button>
+                        <button class="starter" data-q="What is the fee structure?">Fee structure</button>
+                        <button class="starter" data-q="Is hostel facility available?">Hostel info</button>
+                    </div>
+                </div>
+            </div>
+
+            <form class="composer" id="composer" autocomplete="off">
+                <div class="composer-inner">
+                    <textarea id="input" rows="1" placeholder="Ask a question about the institute…"
+                        aria-label="Your message"></textarea>
+                    <button type="submit" class="send" id="sendBtn" aria-label="Send">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+                <span class="composer-hint"><kbd>↵</kbd> send · <kbd>⇧↵</kbd> new line</span>
+            </form>
+        </main>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

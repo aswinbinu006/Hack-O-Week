@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstiBot | Synonym-Aware FAQ Assistant</title>
+    <meta name="description"
+        content="A smart institute chatbot that understands synonyms and varying query structures to provide instant FAQ answers.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="status-dot"></div>
+            <div>
+                <h1>InstiBot</h1>
+                <p>AI-Powered Institute Assistant</p>
+            </div>
+        </header>
+
+        <main class="messages-area" id="messagesArea">
+            <div class="message bot-message">
+                Hello! I'm InstiBot. I can help you with information about SIT Nagpur admissions, fees, courses, hostel,
+                and more. What would you like to know?
+            </div>
+        </main>
+
+        <div class="typing-indicator" id="typingIndicator">InstiBot is thinking...</div>
+
+        <form class="input-area" id="chatForm">
+            <button type="button" class="action-btn" id="plusBtn" title="View FAQs">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+            <div class="input-wrapper">
+                <input type="text" id="userInput" placeholder="Ask about fees, courses, exams..." autocomplete="off">
+            </div>
+            <button type="submit" class="send-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+
+            <div class="faq-menu" id="faqMenu">
+                <div class="faq-menu-header">All FAQ Topics</div>
+                <div class="faq-grid" id="faqGrid"></div>
+            </div>
+        </form>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
