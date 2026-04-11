@@ -1,0 +1,92 @@
+=== INPUT DATA ===
+hi
+hello
+sem 5 cs exam
+what about sem 6
+random sentence
+bhai kya scene hai
+exit
+
+=== OUTPUT DATA ===
+Welcome to the Entity Extraction Tool.
+Type 'exit' to quit.
+
+Enter query: Input received: hi
+
+--- Response ---
+Detected intent: greeting
+Hello! Feel free to ask about exams or schedules.
+
+[!] No specific entities (semester, branch, year, exam, date) were extracted.
+    Suggestion: Try asking a more detailed query! For example:
+    - 'When is the sem 5 cs midsem exam?'
+    - 'Tell me the exam date for 3rd year mechanical.'
+----------------
+Updated context: {'semester': None, 'branch': None, 'year': None, 'exam_type': None, 'date': None}
+
+
+Enter query: Input received: hello
+
+--- Response ---
+Detected intent: greeting
+Hello! Feel free to ask about exams or schedules.
+
+[!] No specific entities (semester, branch, year, exam, date) were extracted.
+    Suggestion: Try asking a more detailed query! For example:
+    - 'When is the sem 5 cs midsem exam?'
+    - 'Tell me the exam date for 3rd year mechanical.'
+----------------
+Updated context: {'semester': None, 'branch': None, 'year': None, 'exam_type': None, 'date': None}
+
+
+Enter query: Input received: sem 5 cs exam
+
+--- Response ---
+Detected intent: exam_query
+Checking exam details...
+
+Extracted entities: {'semester': '5', 'branch': 'CSE', 'year': '', 'exam_type': 'Exam', 'date': ''}
+----------------
+Updated context: {'semester': '5', 'branch': 'CSE', 'year': None, 'exam_type': 'Exam', 'date': None}
+
+
+Enter query: Input received: what about sem 6
+
+--- Response ---
+Detected intent: unknown
+I'm not quite sure what you mean, but I'll check for any recognizable details.
+
+Extracted entities: {'semester': '6', 'branch': '', 'year': '', 'exam_type': '', 'date': ''}
+----------------
+Updated context: {'semester': '6', 'branch': 'CSE', 'year': None, 'exam_type': 'Exam', 'date': None}
+
+
+Enter query: Input received: random sentence
+
+--- Response ---
+Detected intent: unknown
+I'm not quite sure what you mean, but I'll check for any recognizable details.
+
+[!] No specific entities (semester, branch, year, exam, date) were extracted.
+    Suggestion: Try asking a more detailed query! For example:
+    - 'When is the sem 5 cs midsem exam?'
+    - 'Tell me the exam date for 3rd year mechanical.'
+----------------
+Updated context: {'semester': '6', 'branch': 'CSE', 'year': None, 'exam_type': 'Exam', 'date': None}
+
+
+Enter query: Input received: bhai kya scene hai
+
+--- Response ---
+Detected intent: unknown
+I'm not quite sure what you mean, but I'll check for any recognizable details.
+
+[!] No specific entities (semester, branch, year, exam, date) were extracted.
+    Suggestion: Try asking a more detailed query! For example:
+    - 'When is the sem 5 cs midsem exam?'
+    - 'Tell me the exam date for 3rd year mechanical.'
+----------------
+Updated context: {'semester': '6', 'branch': 'CSE', 'year': None, 'exam_type': 'Exam', 'date': None}
+
+
+Enter query: Exiting extraction tool...
